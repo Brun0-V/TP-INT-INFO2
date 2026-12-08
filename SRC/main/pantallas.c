@@ -162,7 +162,11 @@ void pantalla_dibujar(u8g2_t *u8g2, const cargador_t *c, estado_t estado)
         numero(2, 15, v, "V");
         snprintf(v, sizeof(v), "%.2f A", b->i);
         texto(126, 14, v, 2);
-        snprintf(v, sizeof(v), "%.1f°C", b->temp);
+        if (b->temp < -50.0f) {   /* sin termistor */
+            snprintf(v, sizeof(v), "--.-°C");
+        } else {
+            snprintf(v, sizeof(v), "%.1f°C", b->temp);
+        }
         texto(126, 25, v, 2);
 
         /* nivel estimado por tension, entre corte y fin de carga */

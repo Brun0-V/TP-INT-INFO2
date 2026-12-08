@@ -51,8 +51,14 @@ void actualizar_pantalla(const cargador_t *c, estado_t estado){
     };
     static estado_t estado_anterior = EST_CANT;
     static int marca_anterior;
+    static evento_t evento_anterior = EV_NINGUNO;
     int marca = 0;
     char linea[24];
+    /* La FSM procesa el evento en el ciclo siguiente al que se lee, por eso
+       tambien se redibuja en el ciclo posterior a cada evento. */
+    int hubo_evento = c->evento != EV_NINGUNO || evento_anterior != EV_NINGUNO;
+
+    evento_anterior = c->evento;
 
     if (estado == EST_INIT){
         marca = (int)c->ahora_ms;
@@ -65,7 +71,7 @@ void actualizar_pantalla(const cargador_t *c, estado_t estado){
     if (estado != estado_anterior){
         snprintf(linea, sizeof(linea), "> %s\r\n", nombres[estado]);
         hw_log(linea);
-    } else if (c->evento == EV_NINGUNO && marca == marca_anterior){
+    } else if (!hubo_evento && marca == marca_anterior){
         return; // No hay cambios, no redibuja
     }
     estado_anterior = estado;
