@@ -19,6 +19,10 @@
 #define MAX_TEMP     45.0f   // bat.temp > MAX_TEMP -> IDLE 
 #define TEMP_OK      35.0f   // bat.temp < TEMP_OK  -> vuelve a Carga/Descarga 
 #define MV_MARGEN_CV 10      // a menos de 10 mV de la tension de carga se considera CV 
+#define MV_SOBRE     150     // mas de 150 mV sobre la tension de carga -> abortar 
+#define MV_SIN_BAT   500     // por debajo de 0.5 V se considera que no hay bateria 
+#define FIN_MS       5000    // la condicion de fin debe sostenerse 5 s 
+#define MAX_SEG      (6*3600.0f) // tiempo maximo de un proceso 
 
 typedef enum {
     EST_INIT, EST_MENU, EST_MODO_CARGA, EST_MODO_DESCARGA,
@@ -55,6 +59,8 @@ typedef struct {
     int sel;             // opcion seleccionada en la pantalla actual
     int editando;        // Config: editando un valor. Carga/Descarga: dialogo "Detener?"
     int fin;             // Carga/Descarga terminada: se muestra el resumen
+    int duty;            // PWM actual de la salida (0..PWM_MAX)
+    uint32_t cond_ms;    // desde cuando se cumple la condicion de fin (0 = no se cumple)
     bat_config_t cfg;
     bat_medicion_t bat;
 } cargador_t;
@@ -63,7 +69,7 @@ extern const quimica_t quimicas[];
 
 // Funciones del loop
 void leer_entradas(cargador_t *c);
-void mostrar(const cargador_t *c, estado_t estado);
+void actualizar_pantalla(const cargador_t *c, estado_t estado);
 
 // Estados de la FSM
 estado_t f_init(cargador_t *c);
