@@ -4138,6 +4138,12 @@
 		(uuid "c37950e1-321e-4f8f-a507-3ef4ff73298d")
 	)
 	(junction
+		(at 96.52 161.29)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "20c11cb0-2cc4-4722-9c2b-b5777435ed1d")
+	)
+	(junction
 		(at 173.99 30.48)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4362,6 +4368,16 @@
 			(type default)
 		)
 		(uuid "25b9d011-9535-4f81-8f2c-9c210483b8a0")
+	)
+	(wire
+		(pts
+			(xy 96.52 158.75) (xy 96.52 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25d5d1ba-b3ea-4905-bf53-313b5b043f29")
 	)
 	(wire
 		(pts
@@ -4735,6 +4751,26 @@
 	)
 	(wire
 		(pts
+			(xy 96.52 151.13) (xy 96.52 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b08c0820-931b-47c5-b46e-15e5a6bf1673")
+	)
+	(wire
+		(pts
+			(xy 88.9 161.29) (xy 96.52 161.29)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0b345e6-04a8-4932-a228-e96a391ea3e5")
+	)
+	(wire
+		(pts
 			(xy 71.12 93.98) (xy 83.82 93.98)
 		)
 		(stroke
@@ -4855,6 +4891,16 @@
 	)
 	(wire
 		(pts
+			(xy 96.52 173.99) (xy 96.52 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf31c68d-100d-4568-b1f9-0318580b9e1e")
+	)
+	(wire
+		(pts
 			(xy 69.85 54.61) (xy 69.85 57.15)
 		)
 		(stroke
@@ -4902,6 +4948,16 @@
 			(type default)
 		)
 		(uuid "da07468c-93d5-46f3-a9a0-f8f522165299")
+	)
+	(wire
+		(pts
+			(xy 96.52 161.29) (xy 96.52 163.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db82d225-0974-4c64-b00d-fad03e8b5168")
 	)
 	(wire
 		(pts
@@ -5495,6 +5551,30 @@
 			)
 		)
 	)
+	(global_label "TEMP_ADC"
+		(shape input)
+		(at 88.9 161.29 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "deb71a0e-aa52-49fe-8b14-26fa6e3ed6a8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 76.4806 161.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "SDA"
 		(shape input)
 		(at 195.58 124.46 180)
@@ -5673,6 +5753,84 @@
 			(project "Board"
 				(path "/6af888df-b448-425a-a5c2-25b480cabcb1"
 					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 96.52 173.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "095e96eb-9b9f-4d4e-a9dc-c1bbf949cc8c")
+		(property "Reference" "#PWR023"
+			(at 96.52 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 96.52 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 96.52 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 96.52 173.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f8ca9039-725a-4742-9870-b81a9c202e43")
+		)
+		(instances
+			(project "Board"
+				(path "/6af888df-b448-425a-a5c2-25b480cabcb1"
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -6674,6 +6832,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 96.52 151.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2e42a00c-7420-4563-8474-497411a7f437")
+		(property "Reference" "#PWR024"
+			(at 96.52 154.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 96.52 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 96.52 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 96.52 151.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f05ee62c-dddb-483f-af29-45ed749b54aa")
+		)
+		(instances
+			(project "Board"
+				(path "/6af888df-b448-425a-a5c2-25b480cabcb1"
+					(reference "#PWR024")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 138.43 137.16 0)
 		(unit 1)
@@ -7190,6 +7425,87 @@
 			(project "Board"
 				(path "/6af888df-b448-425a-a5c2-25b480cabcb1"
 					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_US")
+		(at 96.52 167.64 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4b2bd265-b5ac-4765-a9c5-71ffed102d25")
+		(property "Reference" "R7"
+			(at 99.06 166.624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "10k"
+			(at 99.06 168.656 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+			(at 95.504 167.386 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, US symbol"
+			(at 96.52 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "f23008a6-3578-431c-a38e-3913aac478b7")
+		)
+		(pin "1"
+			(uuid "c7a4fbb8-dd84-4da2-b93c-b68c39ae2fb7")
+		)
+		(instances
+			(project "Board"
+				(path "/6af888df-b448-425a-a5c2-25b480cabcb1"
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -8372,6 +8688,86 @@
 			(project "Board"
 				(path "/6af888df-b448-425a-a5c2-25b480cabcb1"
 					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R_Small")
+		(at 96.52 156.21 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9dd46126-4518-4bb3-a190-8593f7e48149")
+		(property "Reference" "R6"
+			(at 93.98 154.686 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.016 1.016)
+				)
+			)
+		)
+		(property "Value" "NTC 10k"
+			(at 91.186 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+			(at 96.52 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 96.52 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor, small symbol"
+			(at 96.52 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "5940ea27-24b6-4e24-9cca-a7778ebc26fb")
+		)
+		(pin "1"
+			(uuid "e19d01b9-b215-47a4-9666-328d08b00127")
+		)
+		(instances
+			(project "Board"
+				(path "/6af888df-b448-425a-a5c2-25b480cabcb1"
+					(reference "R6")
 					(unit 1)
 				)
 			)
