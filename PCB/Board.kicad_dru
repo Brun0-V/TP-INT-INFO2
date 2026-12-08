@@ -1,0 +1,41 @@
+(version 1)
+# Reglas para fabricacion casera (transferencia de toner / percloruro) y soldadura a mano.
+# Placa de UNA sola cara: todo el cobre en B.Cu, componentes arriba.
+
+(rule "Aislacion minima 0.5 mm"
+	(constraint clearance (min 0.5mm)))
+
+(rule "Plano de GND: 0.6 mm de aislacion"
+	(condition "A.Type == 'Zone' && A.NetName == 'GND'")
+	(constraint clearance (min 0.6mm)))
+
+(rule "Distancia al borde 0.5 mm"
+	(constraint edge_clearance (min 0.5mm)))
+
+(rule "Pistas de senal >= 1.0 mm"
+	(condition "A.Type == 'Track'")
+	(constraint track_width (min 1.0mm)))
+
+(rule "Potencia (GND, 5V) >= 1.5 mm"
+	(condition "A.Type == 'Track' && A.hasNetclass('POWER')")
+	(constraint track_width (min 1.5mm)))
+
+(rule "Alta corriente (carga 2 A) >= 2.0 mm"
+	(condition "A.Type == 'Track' && A.hasNetclass('HIGH_CURRENT')")
+	(constraint track_width (min 2.0mm)))
+
+(rule "Agujeros >= 0.8 mm"
+	(condition "A.Type == 'Pad'")
+	(constraint hole_size (min 0.8mm)))
+
+# Anillo: 0.4 mm minimo (TO-220 y tiras de 2.54 mm no dan para mas); el resto >= 0.6 mm
+(rule "Anillo minimo"
+	(condition "A.Type == 'Pad'")
+	(constraint annular_width (min 0.4mm)))
+
+(rule "Sin pistas ni planos en F.Cu (simple faz)"
+	(layer "F.Cu")
+	(constraint disallow track zone))
+
+(rule "Sin vias (simple faz)"
+	(constraint disallow via))

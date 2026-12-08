@@ -5630,7 +5630,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D5.0mm_W2.5mm_P5.00mm"
 			(at 75.8952 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -5790,7 +5790,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
 			(at 261.62 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6192,7 +6192,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Inductor_THT:L_Radial_D18.0mm_P10.00mm"
 			(at 184.15 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6589,7 +6589,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_TO_SOT_THT:TO-92L_HandSolder"
+		(property "Footprint" "Package_TO_SOT_THT:TO-92L_Inline_Wide"
 			(at 215.9 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -6784,7 +6784,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:CP_Radial_D8.0mm_P3.50mm"
 			(at 211.7852 66.04 0)
 			(hide yes)
 			(show_name no)
@@ -7111,7 +7111,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "PCM_SparkFun-Semiconductor-Standard:TO-220-3_Vertical"
+		(property "Footprint" "Package_TO_SOT_THT:TO-220-3_Vertical"
 			(at 251.46 123.19 0)
 			(hide yes)
 			(show_name no)
@@ -7229,7 +7229,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_Power_L25.0mm_W9.0mm_P27.94mm"
 			(at 252.222 95.25 90)
 			(hide yes)
 			(show_name no)
@@ -7388,7 +7388,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
 			(at 163.576 31.496 90)
 			(hide yes)
 			(show_name no)
@@ -7783,7 +7783,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:CP_Radial_D12.5mm_P5.00mm"
 			(at 194.31 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -8222,7 +8222,8 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 236.22 53.34 90)
+		(at 236.22 53.34 270)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8230,7 +8231,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "99af6fa3-da2d-49d5-bf2f-cd31e168a4a4")
 		(property "Reference" "R4"
 			(at 236.22 48.26 90)
@@ -8252,7 +8252,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
 			(at 236.22 53.34 0)
 			(hide yes)
 			(show_name no)
@@ -8569,7 +8569,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open"
 			(at 248.92 55.118 90)
 			(hide yes)
 			(show_name no)
@@ -9102,7 +9102,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical"
 			(at 66.04 88.9 0)
 			(hide yes)
 			(show_name no)
