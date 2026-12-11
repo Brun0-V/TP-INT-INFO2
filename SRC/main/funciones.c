@@ -4,20 +4,6 @@
 #include <stdio.h>
 
 
-#define QUIM_CANT 8
-#define MV_MIN 500
-#define MV_MAX 16000
-#define MV_PASO 50
-#define MA_MIN 100
-#define MA_MAX 3000
-#define MA_PASO 100
-#define BEEP_MS 500
-
-#define PWM_CARGA_MAX   (PWM_MAX * 95 / 100)
-#define PWM_DESC_MAX    PWM_MAX
-#define PASO_FINO       1
-#define PASO_GRUESO     4
-
 const quimica_t quimicas[QUIM_CANT] = {
 //    Nombre     Vmin Vmax     Idesc Icarga
     {"Li-Ion",  {3000,4200},   {500,1000}},

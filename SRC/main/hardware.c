@@ -24,26 +24,6 @@
 #include "esp_timer.h"
 #include "esp_rom_sys.h"
 
-/* ---- Parametros del hardware (ajustar segun la placa) ---- */
-#define I2C_HZ          400000
-#define OLED_ADDR       0x3C
-#define INA_ADDR        0x40
-#define INA_SHUNT_OHM   0.1f     // shunt del modulo INA219 (R100)
-#define PWM_HZ          20000
-#define BUZZER_HZ       2700
-#define ENC_PASOS       4        // transiciones de cuadratura por "click"
-#define NTC_R_FIJA      10000.0f
-#define NTC_R0          10000.0f
-#define NTC_BETA        3950.0f
-#define ADC_VREF_MV     3300
-
-/* Registros del INA219 */
-#define INA_REG_CONFIG  0x00
-#define INA_REG_SHUNT   0x01
-#define INA_REG_BUS     0x02
-/* 32 V, PGA /8 (+-320 mV), bus y shunt promediando 8 muestras, continuo */
-#define INA_CONFIG      0x3DDF
-
 static i2c_master_bus_handle_t bus;
 static i2c_master_dev_handle_t dev_oled, dev_ina;
 static adc_oneshot_unit_handle_t adc;

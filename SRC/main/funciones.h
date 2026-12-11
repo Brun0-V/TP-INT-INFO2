@@ -24,6 +24,20 @@
 #define FIN_MS       5000    // la condicion de fin debe sostenerse 5 s 
 #define MAX_SEG      (6*3600.0f) // tiempo maximo de un proceso 
 
+#define QUIM_CANT 8
+#define MV_MIN 500
+#define MV_MAX 16000
+#define MV_PASO 50
+#define MA_MIN 100
+#define MA_MAX 3000
+#define MA_PASO 100
+#define BEEP_MS 500
+
+#define PWM_CARGA_MAX   (PWM_MAX * 95 / 100)
+#define PWM_DESC_MAX    PWM_MAX
+#define PASO_FINO       1
+#define PASO_GRUESO     4
+
 typedef enum {
     EST_INIT, EST_MENU, EST_MODO_CARGA, EST_MODO_DESCARGA,
     EST_CONFIG, EST_CARGA, EST_DESCARGA, EST_IDLE, EST_CANT
