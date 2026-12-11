@@ -1,0 +1,100 @@
+* Cargador Universal - Etapa de CARGA (buck con P-MOS) + lazo de control CC/CV
+* Version para LTspice de carga.cir (mismo circuito y mismos parametros).
+*
+* Como usarlo: abrir este archivo en LTspice (File > Open, tipo "Netlists")
+* y correr (Run). En el visor: clic en un nodo = tension, clic en un
+* componente = corriente, Alt+clic = potencia.
+* Los resultados de las .meas quedan en View > SPICE Error Log (Ctrl+L).
+*
+* Diferencias con carga.cir (que es para ngspice):
+*   - El bloque .control (run/meas/print/wrdata) se reemplazo por .meas.
+*   - El operador ?: de BD se reemplazo por if().
+*   - Los dos casos (CC con la celda a 3.6 V y CV a 4.15 V) se corren con
+*     .step sobre VOCV en lugar de alterparam + reset. En el visor aparecen
+*     superpuestos; con clic derecho > Select Steps se elige uno.
+*
+* Circuito tomado de PCB/Board.kicad_sch:
+*   CHG_PWM -R1 1k- base Q1 (R3 10k a GND); colector Q1 -> gate Q4, R2 1k gate-VCC
+*   Q4 FQP27P06: S=VCC, D=nodo de conmutacion (D1 1N5822 a GND, L1 100uH)
+*   Salida: C1 680uF + C2 22uF, D2 1N5822 serie -> BAT+
+*   BAT+ -R4 (shunt INA219 0.1)- F1 -> bateria
+*
+* El ESP32 se modela con bloques comportamentales: mide V e I como el INA219
+* (con un filtro que imita su promediado), integra el error como el firmware
+* (duty +/- segun I > Iset o V > Vset) y genera el PWM de 20 kHz.
+* El integrador esta acelerado (el firmware real tarda ~ 3 s en llegar al
+* regimen; aca ~ 15 ms) para poder simular la conmutacion en un tiempo corto.
+
+.include modelos.lib
+
+.param VCC=20        ; tension de entrada: trigger USB-C PD a 20 V
+.param FPWM=20k      ; frecuencia del PWM (hardware.c: PWM_HZ)
+.param ISET=2.0      ; corriente de carga (A)
+.param VSET=4.2      ; tension de fin de carga (V)
+.param VOCV=3.6      ; tension a circuito abierto de la celda (la barre .step)
+.param RINT=70m      ; resistencia interna de la 18650
+.param KI=15         ; ganancia del integrador (1/s)
+.param DMAX=0.95     ; duty maximo (funciones.c: PWM_CARGA_MAX)
+
+* ---------------- Potencia ----------------
+VIN  vcc 0 {VCC}
+C3   vcc 0 150n
+R2   vcc gate 1k
+Q1   gate base 0 QNPN
+R1   pwm  base 1k
+R3   base 0 10k
+M4   sw gate vcc FQP27P06
+D1   0 sw D1N5822
+L1   sw nl 100u
+RL1  nl vout 60m        ; resistencia del bobinado
+C1   vout nc1 680u
+RC1  nc1 0 40m          ; ESR
+C2   vout nc2 22u
+RC2  nc2 0 5m
+D2   vout batp D1N5822
+R4   batp bshunt 0.1
+RF1  bshunt celda 20m
+* Celda 18650: OCV + resistencia interna
+RINT celda cint {RINT}
+VBAT cint 0 {VOCV}
+
+* ---------------- "ESP32 + INA219" ----------------
+* Mediciones (el INA219 promedia 8 muestras ~4 ms -> filtro RC de 1 ms)
+BIM  imraw 0 V=(V(batp)-V(bshunt))/0.1
+RIM  imraw imeas 1k
+CIM  imeas 0 1u
+BVM  vmraw 0 V=V(batp)
+RVM  vmraw vmeas 1k
+CVM  vmeas 0 1u
+* Error normalizado: el mas restrictivo entre corriente (CC) y tension (CV)
+BERR err 0 V=min((ISET-V(imeas))/ISET, (VSET-V(vmeas))/0.1)
+* Integrador con limites 0..DMAX (como limitar() en el firmware)
+CD   duty 0 1
+RD   duty 0 1G
+BD   0 duty I=KI*V(err)*if(V(err)>0, V(duty)<DMAX, V(duty)>0)
+* PWM: comparacion con diente de sierra (LEDC del ESP32)
+VSAW saw 0 PULSE(0 1 0 {1/FPWM-20n} 10n 0 {1/FPWM})
+BPWM pwmi 0 V=3.3*(0.5+0.5*tanh(400*(V(duty)-V(saw)-0.01)))
+RGP  pwmi pwm 30
+
+.ic V(duty)=0 V(vout)=0
+.tran 0 25m 0 100n
+.step param VOCV list 3.6 4.15
+
+* plotwinsize=0: sin compresion de formas de onda (las .meas usan todos los puntos)
+.options plotwinsize=0 numdgt=7
+
+* ---------------- Mediciones (las de carga.cir) ----------------
+* Con VOCV=3.6 corresponden al caso CC; con VOCV=4.15, al caso CV.
+.meas TRAN I_bat   AVG I(VBAT) FROM=20m TO=25m
+.meas TRAN V_bat   AVG V(batp) FROM=20m TO=25m
+.meas TRAN D_prom  AVG V(duty) FROM=20m TO=25m
+.meas TRAN Iin     AVG I(VIN)  FROM=20m TO=25m
+.meas TRAN IL_max  MAX I(L1)   FROM=24.8m TO=25m
+.meas TRAN IL_min  MIN I(L1)   FROM=24.8m TO=25m
+.meas TRAN Pin     PARAM -VCC*Iin
+* En LTspice I(VBAT) es positiva al cargar (en carga.cir se le cambiaba el signo)
+.meas TRAN Pbat    PARAM V_bat*I_bat
+.meas TRAN Rend    PARAM Pbat/Pin
+
+.end

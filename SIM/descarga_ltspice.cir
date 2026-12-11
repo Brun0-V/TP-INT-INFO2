@@ -1,0 +1,63 @@
+* Cargador Universal - Etapa de DESCARGA (carga resistiva conmutada)
+* Version para LTspice de descarga.cir (mismo circuito y mismos parametros).
+*
+* Como usarlo: abrir este archivo en LTspice (File > Open, tipo "Netlists")
+* y correr (Run). Los resultados de las .meas quedan en View > SPICE Error
+* Log (Ctrl+L).
+*
+* Diferencias con descarga.cir (que es para ngspice):
+*   - El bloque .control se reemplazo por .meas.
+*   - El operador ?: de BD se reemplazo por if().
+*   - P_R5 y P_Q2 se promedian en la ventana de regimen (20-25 ms); en
+*     descarga.cir el mean() tomaba toda la simulacion, incluido el arranque.
+*
+* Circuito tomado de PCB/Board.kicad_sch:
+*   bateria -F1- R4 (shunt 0.1) - BAT+ - R5 1R 5W - drain Q2 IRLZ44N, S=GND
+*   gate de Q2 directo al GPIO10 (DCH_PWM, 3.3 V)
+*
+* El lazo de control hace lo mismo que controlar_descarga() en funciones.c:
+* sube o baja el duty para que la corriente promedio sea la configurada.
+
+.include modelos.lib
+
+.param FPWM=20k
+.param ISET=0.5      ; corriente de descarga (A) - Li-Ion por defecto
+.param VOCV=3.7
+.param RINT=70m
+.param KI=150        ; la planta tiene menos ganancia que el buck
+
+VBAT cint 0 {VOCV}
+RINT cint celda {RINT}
+RF1  celda bshunt 20m
+R4   bshunt batp 0.1
+R5   batp drain 1
+M2   drain gate 0 IRLZ44N
+* Salida de la etapa de carga vista desde BAT+: D2 en inversa + C de salida
+D2   vout batp D1N5822
+C1   vout 0 702u
+
+BIM  imraw 0 V=(V(bshunt)-V(batp))/0.1
+RIM  imraw imeas 1k
+CIM  imeas 0 1u
+BERR err 0 V=(ISET-V(imeas))/ISET
+CD   duty 0 1
+RD   duty 0 1G
+BD   0 duty I=KI*V(err)*if(V(err)>0, V(duty)<1, V(duty)>0)
+VSAW saw 0 PULSE(0 1 0 {1/FPWM-20n} 10n 0 {1/FPWM})
+BPWM pwmi 0 V=3.3*(0.5+0.5*tanh(400*(V(duty)-V(saw)-0.01)))
+RGP  pwmi gate 30
+
+.ic V(duty)=0
+.tran 0 25m 0 100n
+.options plotwinsize=0 numdgt=7
+
+* ---------------- Mediciones (las de descarga.cir) ----------------
+.meas TRAN I_prom   AVG I(VBAT)  FROM=20m TO=25m
+* I(VBAT) es negativa al descargar: el pico de los pulsos es el maximo de -I(VBAT)
+.meas TRAN I_pico   MAX -I(VBAT) FROM=24.8m TO=25m
+.meas TRAN D_desc   AVG V(duty)  FROM=20m TO=25m
+.meas TRAN VSH_pico MAX V(imraw) FROM=24.8m TO=25m
+.meas TRAN P_R5     AVG (V(batp)-V(drain))*(V(batp)-V(drain)) FROM=20m TO=25m
+.meas TRAN P_Q2     AVG V(drain)*(V(batp)-V(drain))           FROM=20m TO=25m
+
+.end

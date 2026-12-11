@@ -1,0 +1,18 @@
+* Modelos de los semiconductores del cargador (ngspice / KiCad)
+* Parametros aproximados a partir de las hojas de datos.
+
+* P-MOS del buck: FQP27P06 (-60 V, -27 A, Rds(on) ~70 mohm @ Vgs=-10 V)
+.model FQP27P06 VDMOS pchan Vto=-3 Kp=10 Rd=45m Rs=10m Rg=2
++ Cgdmax=1.6n Cgdmin=0.12n Cgs=1.3n Cjo=0.9n Is=1e-11 Rb=20m ksubthres=0.1
+
+* N-MOS de descarga: IRLZ44N (55 V, 47 A, nivel logico)
+.model IRLZ44N VDMOS nchan Vto=1.6 Kp=40 Rd=12m Rs=6m Rg=1
++ Cgdmax=0.9n Cgdmin=0.1n Cgs=1.6n Cjo=0.9n Is=1e-11 Rb=10m ksubthres=0.1
+
+* Diodo Schottky 1N5822 (40 V, 3 A)
+.model D1N5822 D (Is=5u N=1.1 Rs=25m Cjo=700p M=0.5 Vj=0.4 Bv=40 Ibv=1m Eg=0.69 Xti=2)
+
+* NPN generico de senal (driver del gate del P-MOS)
+.model QNPN NPN (Is=14.34f Xti=3 Eg=1.11 Vaf=74.03 Bf=255.9 Ne=1.307 Ise=14.34f
++ Ikf=.2847 Xtb=1.5 Br=6.092 Nc=2 Rc=1 Cjc=7.306p Mjc=.3416 Vjc=.75 Fc=.5
++ Cje=22.01p Mje=.377 Vje=.75 Tr=46.91n Tf=411.1p Itf=.6 Vtf=1.7 Xtf=3 Rb=10)
